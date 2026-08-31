@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="中文精读" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <title>中文精读 · Chinese Reader</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">中</span>
+      <div>
+        <h1>中文精读</h1>
+        <p class="sub">Chinese Intensive Reader · HSK 3.0</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" id="langToggle" role="tablist" aria-label="释义语言">
+        <button class="seg-btn active" data-lang="en">EN</button>
+        <button class="seg-btn" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="read">精读</button>
+    <button class="tab" data-tab="quiz">测验</button>
+    <button class="tab" data-tab="wb">生词本</button>
+  </nav>
+
+  <main>
+    <!-- 精读 -->
+    <section id="panel-read" class="tab-panel">
+      <section class="panel input-panel">
+        <div class="row">
+          <label for="textInput">粘贴中文文本 / Paste Chinese text</label>
+          <button id="sampleBtn" class="ghost" type="button">示例</button>
+        </div>
+        <textarea id="textInput" rows="5" placeholder="例如：我的老师很友好，我们一起去图书馆学习中文。"></textarea>
+        <div class="row opts">
+          <label class="chk"><input type="checkbox" id="pinyinToggle" checked /> 显示拼音</label>
+          <label class="chk">高亮上限 HSK
+            <select id="levelFilter">
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5" selected>5</option>
+            </select>
+          </label>
+          <button id="analyzeBtn" class="primary" type="button">分析 ▶</button>
+        </div>
+      </section>
+
+      <section class="panel legend" id="legend">
+        <span class="lg lv1">HSK1</span><span class="lg lv2">HSK2</span><span class="lg lv3">HSK3</span>
+        <span class="lg lv4">HSK4</span><span class="lg lv5">HSK5</span><span class="lg unk">未收录</span>
+      </section>
+
+      <section class="panel reader" id="reader">
+        <p class="hint" id="readerHint">分析结果将显示在这里。点击任意词查看释义与发音。</p>
+      </section>
+    </section>
+
+    <!-- 测验 -->
+    <section id="panel-quiz" class="tab-panel" hidden>
+      <section class="panel quiz-controls">
+        <div class="row">
+          <label>模式</label>
+          <select id="quizMode">
+            <option value="level">HSK 等级进阶自测</option>
+            <option value="srs">生词本复习（间隔重复）</option>
+          </select>
+        </div>
+        <div class="row" id="levelOpts">
+          <label>HSK 等级</label>
+          <select id="quizLevel">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5" selected>5</option>
+          </select>
+          <label>粒度</label>
+          <select id="quizGran">
+            <option value="char">单字</option>
+            <option value="word" selected>词组</option>
+            <option value="sentence">句子</option>
+          </select>
+          <label>题量</label>
+          <select id="quizLimit">
+            <option value="10">10</option><option value="20" selected>20</option><option value="30">30</option>
+          </select>
+        </div>
+        <div class="row" id="srsOpts" hidden>
+          <span class="hint" id="srsInfo">到期待复习词：0</span>
+        </div>
+        <div class="row">
+          <span class="chk">题型：</span>
+          <label class="chk"><input type="checkbox" class="qtype" value="choice" checked /> 看中文选释义</label>
+          <label class="chk"><input type="checkbox" class="qtype" value="listen" checked /> 听音选词</label>
+          <label class="chk"><input type="checkbox" class="qtype" value="spell" checked /> 拼写/填空</label>
+        </div>
+        <button id="quizStart" class="primary" type="button">开始测验 ▶</button>
+      </section>
+
+      <section class="panel quiz-area" id="quizArea" hidden>
+        <div class="quiz-progress">进度 <span id="quizProg">0 / 0</span> · 对 <b id="quizCorrect" class="ok">0</b> 错 <b id="quizWrong" class="bad">0</b></div>
+        <div id="quizCard"></div>
+        <div id="quizFeedback" class="quiz-feedback" hidden></div>
+        <div class="quiz-actions">
+          <button id="quizSpeak" class="ghost" type="button">🔊 朗读</button>
+          <button id="quizNext" class="primary" type="button" hidden>下一题 ▶</button>
+        </div>
+      </section>
+
+      <section class="panel quiz-result" id="quizResult" hidden>
+        <h2>本轮测验完成</h2>
+        <p id="quizSummary"></p>
+        <button id="quizAgain" class="primary" type="button">再来一轮</button>
+      </section>
+    </section>
+
+    <!-- 生词本 -->
+    <section id="panel-wb" class="tab-panel" hidden>
+      <section class="panel wordbook">
+        <div class="row">
+          <h2>生词本 <span id="wbCount" class="badge">0</span></h2>
+          <div class="wb-actions">
+            <button id="exportAnki" class="ghost" type="button">导出 Anki</button>
+            <button id="exportJson" class="ghost" type="button">导出 JSON</button>
+            <button id="clearWb" class="ghost danger" type="button">清空</button>
+          </div>
+        </div>
+        <div id="wordbookList" class="wb-list">
+          <p class="hint">还没有生词。点击带 🔊 的词加入生词本。</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 单词详情弹层 -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div class="modal-word">
+        <ruby id="mWord">词<rt id="mPinyin"></rt></ruby>
+        <button class="speak" id="mSpeak" title="朗读">🔊</button>
+      </div>
+      <div class="modal-meta">
+        <span id="mPos" class="pos"></span>
+        <span id="mLevel" class="lvtag"></span>
+      </div>
+      <div class="modal-gloss">
+        <div class="gl en"><b>EN</b> <span id="mEn"></span></div>
+        <div class="gl fr"><b>FR</b> <span id="mFr"></span></div>
+      </div>
+      <div class="modal-grammar" id="mGrammar" hidden></div>
+      <div class="modal-ctx" id="mCtx"></div>
+      <button class="primary block" id="mAdd">＋ 加入生词本</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/pinyin-pro.js"></script>
+  <script src="js/vocab.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
