@@ -1,169 +1,183 @@
 <!DOCTYPE html>
-<html lang="zh">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#2563eb" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="中文精读" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+<html lang="zh" data-page-node-id="RKPEwWE1EuXrSxKINCTfYc">
+<head data-page-node-id="SBSI7AwGCvnVohEQEsCHoj">
+  <meta charset="UTF-8" data-page-node-id="ai0KoRiWBEQVm7DcZ5HEC9" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" data-page-node-id="eBedvNroSge0D5ADdBa81N" />
+  <meta name="theme-color" content="#2563eb" data-page-node-id="FPQPB91DNgMEIO8HQvT9wQ" />
+  <meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="KETQzSkYEbolCARkoqj9Id" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-page-node-id="iPSjO7n8KPJlCxnemfcOOI" />
+  <meta name="apple-mobile-web-app-title" content="中文精读" data-page-node-id="pH1CYiqM43IFxt6BQgwoIy" />
+  <link rel="manifest" href="manifest.json" data-page-node-id="VaWmBSYtvEAEeMFbNnOipP" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" data-page-node-id="B8jSluymftmkyfx2hxEJvx" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" data-page-node-id="vDrxxzFUnbc9wLK3H5MuOp" />
   <title>中文精读 · Chinese Reader</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css" data-page-node-id="xmuRyOIpc8cwKE6i13CWPz" />
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo">中</span>
-      <div>
-        <h1>中文精读</h1>
-        <p class="sub">Chinese Intensive Reader · HSK 3.0</p>
+<body data-page-node-id="pyqwO33tGSLuBOqJ5tRyZW">
+  <header class="topbar" data-page-node-id="HDTdyYUIwfqrQ2fzwBtPxa">
+    <div class="brand" data-page-node-id="JMEEsEtaiKFS69GsoA23WK">
+      <span class="logo" data-page-node-id="eSK7cbcObXneJyNozxZGBu">中</span>
+      <div data-page-node-id="2ZN8tDg16hPKMXJ1MLKdo1">
+        <h1 data-page-node-id="mNsYqZnkrpzYMjng1XbWXD">中文精读</h1>
+        <p class="sub" data-page-node-id="aiIHlTGnhPRgoyVDomt36E">Chinese Intensive Reader · HSK 3.0</p>
       </div>
     </div>
-    <div class="controls">
-      <div class="seg" id="langToggle" role="tablist" aria-label="释义语言">
-        <button class="seg-btn active" data-lang="en">EN</button>
-        <button class="seg-btn" data-lang="fr">FR</button>
+    <div class="controls" data-page-node-id="RG7lOSHIx1oVUw76dgPmCY">
+      <div class="seg" id="langToggle" role="tablist" aria-label="释义语言" data-page-node-id="jOsDixdo36pUBRp9D6Wxev">
+        <button class="seg-btn active" data-lang="en" data-page-node-id="EnqVxeJUdcLduIgAilG97x">EN</button>
+        <button class="seg-btn" data-lang="fr" data-page-node-id="z3kncbGU0IpOdq2VOKn8gw">FR</button>
       </div>
     </div>
   </header>
 
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="read">精读</button>
-    <button class="tab" data-tab="quiz">测验</button>
-    <button class="tab" data-tab="wb">生词本</button>
+  <nav class="tabs" id="tabs" data-page-node-id="Ovpj1vzsptLAEiNVfSuTmx">
+    <button class="tab active" data-tab="read" data-page-node-id="XH6ZqCWKkmAJAJwAb0Drql">精读</button>
+    <button class="tab" data-tab="quiz" data-page-node-id="bCbvul5riQX7wzUC2mSIyo">测验</button>
+    <button class="tab" data-tab="wb" data-page-node-id="TMK7LrDMCYCgXSYNiU1jx3">生词本</button>
   </nav>
 
-  <main>
+  <details class="tts-settings" id="ttsSettings">
+    <summary>🔊 发音设置 <span class="tts-cur" id="voiceName">自动选嗓</span></summary>
+    <div class="tts-row">
+      <label for="voiceSel">中文嗓音</label>
+      <select id="voiceSel"><option value="">（正在加载…）</option></select>
+      <button class="ghost sm" id="voiceTest" type="button">试听</button>
+    </div>
+    <div class="tts-row">
+      <label for="rateRange">语速 <span id="rateVal">0.92</span></label>
+      <input type="range" id="rateRange" min="0.5" max="1.2" step="0.02" value="0.92" />
+    </div>
+    <p class="tts-tip">若只有机械嗓音：macOS 到「系统设置 → 辅助功能 → 朗读内容 → 嗓音」下载中文<b>高品质</b>嗓音；Windows 用 Edge 浏览器自带 Xiaoxiao 神经嗓音。本工具会自动优先选用更自然的嗓音。</p>
+  </details>
+
+  <main data-page-node-id="hnsTvCSO9HdtHOJ1DN9Ss5">
     <!-- 精读 -->
-    <section id="panel-read" class="tab-panel">
-      <section class="panel input-panel">
-        <div class="row">
-          <label for="textInput">粘贴中文文本 / Paste Chinese text</label>
-          <button id="sampleBtn" class="ghost" type="button">示例</button>
+    <section id="panel-read" class="tab-panel" data-page-node-id="j8b3yNFM2oiwaarUh6Qs3L">
+      <section class="panel input-panel" data-page-node-id="4ZXx81SjhJr8zbzWcFcLY1">
+        <div class="row" data-page-node-id="iesL0Zb1TCcKGzuNWEcxSL">
+          <label for="textInput" data-page-node-id="eimzYtP9t9c68nRHw1MfH7">粘贴中文文本 / Paste Chinese text</label>
+          <button id="sampleBtn" class="ghost" type="button" data-page-node-id="kC7YUHtFCCx9RccCDUZfQo">示例</button>
         </div>
         <textarea id="textInput" rows="5" placeholder="例如：我的老师很友好，我们一起去图书馆学习中文。"></textarea>
-        <div class="row opts">
-          <label class="chk"><input type="checkbox" id="pinyinToggle" checked /> 显示拼音</label>
-          <label class="chk">高亮上限 HSK
-            <select id="levelFilter">
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-              <option value="4">4</option><option value="5" selected>5</option>
+        <div class="row opts" data-page-node-id="rfm7bqoUx5ADFrjz78EyW4">
+          <label class="chk" data-page-node-id="6CFTyU9w1JazDc17STKPIA"><input type="checkbox" id="pinyinToggle" checked data-page-node-id="Glyl47Acn4gCjLTGkLnBqj" /> 显示拼音</label>
+          <label class="chk" data-page-node-id="Hmsyj8iedLvtK6e4EiuTBn">高亮上限 HSK
+            <select id="levelFilter" data-page-node-id="Zqtv6gtQpqC4RbCytw1PD6">
+              <option value="1" data-page-node-id="7zRB16vSEOg6K1La8DImSY">1</option><option value="2" data-page-node-id="V971apz3NTAqlDxxXElSQz">2</option><option value="3" data-page-node-id="fVWXbqMj7xgzdGnLpAESDC">3</option>
+              <option value="4" data-page-node-id="QTQhfXCTgY744NVpWFZHL6">4</option><option value="5" selected data-page-node-id="1SHmn6qdpoblaKpWoMbMau">5</option>
             </select>
           </label>
-          <button id="analyzeBtn" class="primary" type="button">分析 ▶</button>
+          <button id="analyzeBtn" class="primary" type="button" data-page-node-id="oDzzMGYPovyyjNZDvI8gkc">分析 ▶</button>
         </div>
       </section>
 
-      <section class="panel legend" id="legend">
-        <span class="lg lv1">HSK1</span><span class="lg lv2">HSK2</span><span class="lg lv3">HSK3</span>
-        <span class="lg lv4">HSK4</span><span class="lg lv5">HSK5</span><span class="lg unk">未收录</span>
+      <section class="panel legend" id="legend" data-page-node-id="HAmf55wiRuZUGofUC8wm14">
+        <span class="lg lv1" data-page-node-id="2N7NBAwSgN8RruVYgPzQ4P">HSK1</span><span class="lg lv2" data-page-node-id="fLvBVRXd2YTjEog81cKj5A">HSK2</span><span class="lg lv3" data-page-node-id="0ocTBRsTmg1xAzOVnscuPu">HSK3</span>
+        <span class="lg lv4" data-page-node-id="qKt3q8CUBFOCItDbdEecKR">HSK4</span><span class="lg lv5" data-page-node-id="r31BE6zvbHI429gkktcNkS">HSK5</span><span class="lg unk" data-page-node-id="4ofNhrPnhytadMn1GGh2l3">未收录</span>
       </section>
 
-      <section class="panel reader" id="reader">
-        <p class="hint" id="readerHint">分析结果将显示在这里。点击任意词查看释义与发音。</p>
+      <section class="panel reader" id="reader" data-page-node-id="AiVlFeFSq297LFFNOwIEwC">
+        <p class="hint" id="readerHint" data-page-node-id="pPUBoCA6TrVjE4FrEWLCK5">分析结果将显示在这里。点击任意词查看释义与发音。</p>
       </section>
     </section>
 
     <!-- 测验 -->
-    <section id="panel-quiz" class="tab-panel" hidden>
-      <section class="panel quiz-controls">
-        <div class="row">
-          <label>模式</label>
-          <select id="quizMode">
-            <option value="level">HSK 等级进阶自测</option>
-            <option value="srs">生词本复习（间隔重复）</option>
+    <section id="panel-quiz" class="tab-panel" hidden data-page-node-id="WVfFLQRgRJuh5Cji2TEAHV">
+      <section class="panel quiz-controls" data-page-node-id="e6uD9J34ZDmvsXk3GgQMHj">
+        <div class="row" data-page-node-id="zOFMKu6bF2LyCSGsuUWXBD">
+          <label data-page-node-id="0WiyPIfB7z5D1BCUksl85v">模式</label>
+          <select id="quizMode" data-page-node-id="8v4Y2a5OlHryzoFMCDGj4E">
+            <option value="level" data-page-node-id="crTVeIhr8JAQBi75Dvg0QR">HSK 等级进阶自测</option>
+            <option value="srs" data-page-node-id="4R14AhtJGeAG0g4Yn55hhA">生词本复习（间隔重复）</option>
           </select>
         </div>
-        <div class="row" id="levelOpts">
-          <label>HSK 等级</label>
-          <select id="quizLevel">
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5" selected>5</option>
+        <div class="row" id="levelOpts" data-page-node-id="IRW3cJsq3IJ3NvPOoTVRys">
+          <label data-page-node-id="j5EjgYHI5odr2st2Uv3aje">HSK 等级</label>
+          <select id="quizLevel" data-page-node-id="3lB8GHRRgiyPaI49gXkfEL">
+            <option value="1" data-page-node-id="ifWxueRgkrZs63e7Vd4z8W">1</option><option value="2" data-page-node-id="R4EhpYDhMvJPaEOw8LhKTF">2</option><option value="3" data-page-node-id="N3sSTl4jGRHjG5gv0FHPZi">3</option>
+            <option value="4" data-page-node-id="GcWCKTDQ0wJC64dhytknMQ">4</option><option value="5" selected data-page-node-id="EJdfbd22M6o4AbfloiCAUO">5</option>
           </select>
-          <label>粒度</label>
-          <select id="quizGran">
-            <option value="char">单字</option>
-            <option value="word" selected>词组</option>
-            <option value="sentence">句子</option>
+          <label data-page-node-id="qY8LRGmRQjB8B8sMiCi9fX">粒度</label>
+          <select id="quizGran" data-page-node-id="Nh1PSoj7EsbM3Vc1JmFZBM">
+            <option value="char" data-page-node-id="SNR00nCYbONe4Q6o36bgGD">单字</option>
+            <option value="word" selected data-page-node-id="cwh23BYRQCwTPdSsCIIiDG">词组</option>
+            <option value="sentence" data-page-node-id="RyDLjnGB4sf5bFrqcHyXHD">句子</option>
           </select>
-          <label>题量</label>
-          <select id="quizLimit">
-            <option value="10">10</option><option value="20" selected>20</option><option value="30">30</option>
+          <label data-page-node-id="l5iVh3p9FiT3LMwX4lUYiJ">题量</label>
+          <select id="quizLimit" data-page-node-id="4szahGlx9lqlGkAtB0nOrw">
+            <option value="10" data-page-node-id="T3xlpk0QUUBF4aN8La7mF6">10</option><option value="20" selected data-page-node-id="nAoWWAtiegTBMCtWYC0qRE">20</option><option value="30" data-page-node-id="PNaWmYXKlI14fcYFW23l8Z">30</option>
           </select>
         </div>
-        <div class="row" id="srsOpts" hidden>
-          <span class="hint" id="srsInfo">到期待复习词：0</span>
+        <div class="row" id="srsOpts" hidden data-page-node-id="Mf9F6JRLVLVj1kSqrDl2zW">
+          <span class="hint" id="srsInfo" data-page-node-id="nlCK3XFXl3UMrlwLDFXNhJ">到期待复习词：0</span>
         </div>
-        <div class="row">
-          <span class="chk">题型：</span>
-          <label class="chk"><input type="checkbox" class="qtype" value="choice" checked /> 看中文选释义</label>
-          <label class="chk"><input type="checkbox" class="qtype" value="listen" checked /> 听音选词</label>
-          <label class="chk"><input type="checkbox" class="qtype" value="spell" checked /> 拼写/填空</label>
+        <div class="row" data-page-node-id="pHkISR9WB5filzsPTGR56D">
+          <span class="chk" data-page-node-id="3lJNIXwJN4OkyKcQE2aqby">题型：</span>
+          <label class="chk" data-page-node-id="owj4WoiROcx7sXLgbM9sxD"><input type="checkbox" class="qtype" value="choice" checked data-page-node-id="DAWt0kplmbXM1dfkrjsLQE" /> 看中文选释义</label>
+          <label class="chk" data-page-node-id="rQC6VA2ex5I4PcjviUPYoi"><input type="checkbox" class="qtype" value="listen" checked data-page-node-id="PPPWnrklGsICA1VhIB17VT" /> 听音选词</label>
+          <label class="chk" data-page-node-id="5DpnpY6BbG2LvOawkBJRP0"><input type="checkbox" class="qtype" value="spell" checked data-page-node-id="GsYpHjD5Snd4hPXrts7FEb" /> 拼写/填空</label>
         </div>
-        <button id="quizStart" class="primary" type="button">开始测验 ▶</button>
+        <button id="quizStart" class="primary" type="button" data-page-node-id="V4NnU98I38ja3rzWwGdGDb">开始测验 ▶</button>
       </section>
 
-      <section class="panel quiz-area" id="quizArea" hidden>
-        <div class="quiz-progress">进度 <span id="quizProg">0 / 0</span> · 对 <b id="quizCorrect" class="ok">0</b> 错 <b id="quizWrong" class="bad">0</b></div>
-        <div id="quizCard"></div>
-        <div id="quizFeedback" class="quiz-feedback" hidden></div>
-        <div class="quiz-actions">
-          <button id="quizSpeak" class="ghost" type="button">🔊 朗读</button>
-          <button id="quizNext" class="primary" type="button" hidden>下一题 ▶</button>
+      <section class="panel quiz-area" id="quizArea" hidden data-page-node-id="EdcfyOi9qZg0oeKRDZilG1">
+        <div class="quiz-progress" data-page-node-id="WOiW38aZuQbCCPCDIKdvsA">进度 <span id="quizProg" data-page-node-id="CRLQrAMVYxZpZRnhfR9fOo">0 / 0</span> · 对 <b id="quizCorrect" class="ok" data-page-node-id="puMh9KNZEgucxmEu4Iagly">0</b> 错 <b id="quizWrong" class="bad" data-page-node-id="DuH64L2UCpKIY4g6yQVzHz">0</b></div>
+        <div id="quizCard" data-page-node-id="O4LGufxFlVw0b41qBCDdbc"></div>
+        <div id="quizFeedback" class="quiz-feedback" hidden data-page-node-id="PugblbLJhkRIB49nD4J8kS"></div>
+        <div class="quiz-actions" data-page-node-id="258kknD2FqiRED46hXA67U">
+          <button id="quizSpeak" class="ghost" type="button" data-page-node-id="PfjNsAyrmHqB0PnT0fCkV0">🔊 朗读</button>
+          <button id="quizNext" class="primary" type="button" hidden data-page-node-id="1W9a4PA4XnPYAzmPB8KGix">下一题 ▶</button>
         </div>
       </section>
 
-      <section class="panel quiz-result" id="quizResult" hidden>
-        <h2>本轮测验完成</h2>
-        <p id="quizSummary"></p>
-        <button id="quizAgain" class="primary" type="button">再来一轮</button>
+      <section class="panel quiz-result" id="quizResult" hidden data-page-node-id="GAUQxZVWqMUZGvDD2CHUR1">
+        <h2 data-page-node-id="Nfa4sggHhZJKr2CXWHnMtV">本轮测验完成</h2>
+        <p id="quizSummary" data-page-node-id="EPFSq2EvPYVBFwlv1LbI1B"></p>
+        <button id="quizAgain" class="primary" type="button" data-page-node-id="P4qXGEhG4EkvPzwHTswLRw">再来一轮</button>
       </section>
     </section>
 
     <!-- 生词本 -->
-    <section id="panel-wb" class="tab-panel" hidden>
-      <section class="panel wordbook">
-        <div class="row">
-          <h2>生词本 <span id="wbCount" class="badge">0</span></h2>
-          <div class="wb-actions">
-            <button id="exportAnki" class="ghost" type="button">导出 Anki</button>
-            <button id="exportJson" class="ghost" type="button">导出 JSON</button>
-            <button id="clearWb" class="ghost danger" type="button">清空</button>
+    <section id="panel-wb" class="tab-panel" hidden data-page-node-id="AZhCLlSG3swZAIcC4MWXQU">
+      <section class="panel wordbook" data-page-node-id="dCSNJ4H8ELLGG6lNhKCJ1a">
+        <div class="row" data-page-node-id="og60AeWZfl2nrmr8FBCEFU">
+          <h2 data-page-node-id="3WO3FD2PqpwiPUZ9x4lGvB">生词本 <span id="wbCount" class="badge" data-page-node-id="eGgR8SqHYlk25YBVgDLNut">0</span></h2>
+          <div class="wb-actions" data-page-node-id="ycoAH3MGlD3DVH8pLZdiYM">
+            <button id="exportAnki" class="ghost" type="button" data-page-node-id="TlzD01Mc4sABZuqwWamtZS">导出 Anki</button>
+            <button id="exportJson" class="ghost" type="button" data-page-node-id="jOyeYxxExlODxGDDYY2daG">导出 JSON</button>
+            <button id="clearWb" class="ghost danger" type="button" data-page-node-id="K1He0knKlCEnKvE8r7OvZh">清空</button>
           </div>
         </div>
-        <div id="wordbookList" class="wb-list">
-          <p class="hint">还没有生词。点击带 🔊 的词加入生词本。</p>
+        <div id="wordbookList" class="wb-list" data-page-node-id="u3Myi5GpWEJmOJctnzwPEG">
+          <p class="hint" data-page-node-id="cdwGKTFEXoad5t93mDnyoj">还没有生词。点击带 🔊 的词加入生词本。</p>
         </div>
       </section>
     </section>
   </main>
 
   <!-- 单词详情弹层 -->
-  <div class="modal-backdrop" id="modal" hidden>
-    <div class="modal" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
-      <div class="modal-word">
-        <ruby id="mWord">词<rt id="mPinyin"></rt></ruby>
-        <button class="speak" id="mSpeak" title="朗读">🔊</button>
+  <div class="modal-backdrop" id="modal" hidden data-page-node-id="Yel1BNHYHXC0k7r9iiGC8i">
+    <div class="modal" role="dialog" aria-modal="true" data-page-node-id="hRVrEwD9FTL9xU3enUveGC">
+      <button class="modal-close" id="modalClose" aria-label="关闭" data-page-node-id="V5HJ4C7F1BEHDQ3HOCsDiH">×</button>
+      <div class="modal-word" data-page-node-id="C43sxQQhLWkQbi00CMLJ5y">
+        <ruby id="mWord" data-page-node-id="lQomqeg5qdzDA8rKzedbZK">词<rt id="mPinyin" data-page-node-id="G1goKLWCGbCVsnrdDh37va"></rt></ruby>
+        <button class="speak" id="mSpeak" title="朗读" data-page-node-id="Hxhhhe9kIz6W8iszqL5brK">🔊</button>
       </div>
-      <div class="modal-meta">
-        <span id="mPos" class="pos"></span>
-        <span id="mLevel" class="lvtag"></span>
+      <div class="modal-meta" data-page-node-id="94icszlJOd7juFkohwvrOM">
+        <span id="mPos" class="pos" data-page-node-id="7TiPuxQOQ7G9EVCWAdXdWm"></span>
+        <span id="mLevel" class="lvtag" data-page-node-id="4YJBGT5LLe9dlSfrBTIE06"></span>
       </div>
-      <div class="modal-gloss">
-        <div class="gl en"><b>EN</b> <span id="mEn"></span></div>
-        <div class="gl fr"><b>FR</b> <span id="mFr"></span></div>
+      <div class="modal-gloss" data-page-node-id="UTowc4NkA6s1Vr2SKxMfEc">
+        <div class="gl en" data-page-node-id="rmWQFPIJRU76GoI5TCJbGu"><b data-page-node-id="tqoqfnNrZdoloH3M11AfSa">EN</b> <span id="mEn" data-page-node-id="lgiLiuz6CwbOXzsyoG6eN2"></span></div>
+        <div class="gl fr" data-page-node-id="ew9wBiwzAS9Hqd5i9iEkkx"><b data-page-node-id="NYEED4qEokc2nLCzVidX83">FR</b> <span id="mFr" data-page-node-id="MFihAMpV9qrJiObZ5S5jwL"></span></div>
       </div>
-      <div class="modal-grammar" id="mGrammar" hidden></div>
-      <div class="modal-ctx" id="mCtx"></div>
-      <button class="primary block" id="mAdd">＋ 加入生词本</button>
+      <div class="modal-grammar" id="mGrammar" hidden data-page-node-id="bpcs2EyiVlKssYAZfsdCHE"></div>
+      <div class="modal-ctx" id="mCtx" data-page-node-id="BQ694ggfdHTN29QzjscaGd"></div>
+      <button class="primary block" id="mAdd" data-page-node-id="9OE15B9F1BUxzerUM5Zk07">＋ 加入生词本</button>
     </div>
   </div>
 
-  <div class="toast" id="toast" hidden></div>
+  <div class="toast" id="toast" hidden data-page-node-id="MDx6gaGIYKfhRY3qmNG5lW"></div>
 
   <script src="js/pinyin-pro.js"></script>
   <script src="js/vocab.js"></script>

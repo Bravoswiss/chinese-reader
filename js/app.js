@@ -256,15 +256,65 @@
 
   // ---- TTS ----
   let voices = [];
-  function loadVoices() { if (window.speechSynthesis) voices = speechSynthesis.getVoices(); }
+  let selectedVoice = null;
+  let ttsRate = parseFloat(localStorage.getItem("cnr_rate") || "0.92");
+  let ttsPitch = parseFloat(localStorage.getItem("cnr_pitch") || "1.0");
+
+  // 质量评分：优先 neural/online/natural/premium，其次知名好嗓音名
+  function voiceScore(v) {
+    const n = (v.name || "").toLowerCase();
+    const l = (v.lang || "").toLowerCase();
+    if (!/zh|cmn|chinese|中文|普通话|国语/i.test(l + " " + n)) return -1; // 非中文排后
+    let s = 0;
+    if (/(neural|online|natural|premium|enhanced)/.test(n)) s += 100;
+    if (!v.localService) s += 25; // 在线嗓音通常更自然
+    if (/(xiaoxiao|yunyang|yunxi|ting[- ]?ting|huihui|yaoyao|kangkang|xiaoyi|google|晓|云|涵|彤|豪|梓|仁|佳|睿|萱|双|曼|健)/i.test(n)) s += 40;
+    return s;
+  }
+  function zhVoices() {
+    return voices.filter((v) => voiceScore(v) >= 0);
+  }
+  function bestZhVoice() {
+    const zh = zhVoices();
+    if (!zh.length) return null;
+    zh.sort((a, b) => voiceScore(b) - voiceScore(a));
+    return zh[0];
+  }
+  function renderVoiceOptions() {
+    const sel = $("#voiceSel");
+    if (!sel) return;
+    const cur = selectedVoice ? selectedVoice.name : "";
+    const zh = zhVoices();
+    if (!zh.length) {
+      sel.innerHTML = '<option value="">（未找到中文嗓音）</option>';
+      $("#voiceName").textContent = "无中文嗓音";
+      return;
+    }
+    sel.innerHTML = zh.map((v) => `<option value="${esc(v.name)}"${v.name === cur ? " selected" : ""}>${esc(v.name)}${v.localService ? "" : " · 在线"}</option>`).join("");
+    if (!selectedVoice) selectedVoice = bestZhVoice();
+    if (selectedVoice) { sel.value = selectedVoice.name; $("#voiceName").textContent = selectedVoice.name; }
+  }
+  function loadVoices() {
+    if (!window.speechSynthesis) return;
+    voices = speechSynthesis.getVoices() || [];
+    const saved = localStorage.getItem("cnr_voice");
+    if (saved) selectedVoice = voices.find((v) => v.name === saved) || null;
+    if (!selectedVoice) selectedVoice = bestZhVoice();
+    renderVoiceOptions();
+  }
   if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
   function speak(text) {
     if (!window.speechSynthesis) { showToast("当前浏览器不支持朗读"); return; }
-    const u = new SpeechSynthesisUtterance(text);
+    if (!text) return;
+    const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, " "));
     u.lang = "zh-CN";
-    const v = voices.find((x) => /zh[-_]?CN/i.test(x.lang));
-    if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    if (selectedVoice) u.voice = selectedVoice;
+    u.rate = ttsRate;
+    u.pitch = ttsPitch;
+    try { speechSynthesis.cancel(); } catch (e) {}
+    speechSynthesis.speak(u);
+    if (speechSynthesis.paused) speechSynthesis.resume(); // 修复 Chrome 偶发卡住
   }
 
   // ---- 工具 ----
@@ -284,6 +334,28 @@
       renderWB();
     };
   });
+
+  // ---- 发音设置 ----
+  const voiceSel = $("#voiceSel"), rateRange = $("#rateRange"), rateVal = $("#rateVal");
+  if (voiceSel) {
+    voiceSel.onchange = () => {
+      selectedVoice = voices.find((v) => v.name === voiceSel.value) || null;
+      localStorage.setItem("cnr_voice", selectedVoice ? selectedVoice.name : "");
+      $("#voiceName").textContent = selectedVoice ? selectedVoice.name : "自动选嗓";
+    };
+    if (rateRange) {
+      rateRange.value = ttsRate; rateVal.textContent = ttsRate.toFixed(2);
+      rateRange.oninput = () => {
+        ttsRate = parseFloat(rateRange.value);
+        rateVal.textContent = ttsRate.toFixed(2);
+        localStorage.setItem("cnr_rate", String(ttsRate));
+      };
+    }
+    $("#voiceTest").onclick = () => {
+      if (selectedVoice || bestZhVoice()) speak("你好，欢迎使用中文精读。");
+      else showToast("未找到中文嗓音");
+    };
+  }
 
   // ---- Tab 切换 ----
   document.querySelectorAll("#tabs .tab").forEach((t) => {

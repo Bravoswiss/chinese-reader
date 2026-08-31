@@ -143,6 +143,21 @@ button { font-family: inherit; cursor: pointer; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 60; box-shadow: var(--shadow); }
 .toast[hidden] { display: none; }
 
+/* 发音设置 */
+.tts-settings { margin: 0 12px 4px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+.tts-settings summary { cursor: pointer; font-weight: 600; color: var(--text); list-style: none; user-select: none; }
+.tts-settings summary::-webkit-details-marker { display: none; }
+.tts-settings summary::before { content: "▸ "; color: var(--muted); }
+.tts-settings[open] summary::before { content: "▾ "; }
+.tts-settings .tts-cur { font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 6px; }
+.tts-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.tts-row label { color: var(--muted); font-size: 13px; min-width: 56px; }
+.tts-row select { flex: 1; min-width: 120px; }
+.tts-row input[type=range] { flex: 1; min-width: 120px; accent-color: var(--primary); }
+.tts-tip { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.tts-tip b { color: var(--text); }
+button.ghost.sm { padding: 4px 10px; font-size: 12px; }
+
 /* tabs */
 .tabs { display: flex; gap: 6px; padding: 10px 14px 0; }
 .tab { flex: 1; padding: 10px 8px; border: none; background: var(--bg); color: var(--muted); font-size: 15px; font-weight: 600; border-radius: 12px 12px 0 0; cursor: pointer; }
